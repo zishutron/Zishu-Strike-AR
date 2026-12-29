@@ -4,10 +4,38 @@
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var burger = $('.burger'), nav = $('#nav');
-  burger.addEventListener('click', function () {
-    var open = nav.classList.toggle('open');
-    burger.setAttribute('aria-expanded', open);
+  // Menu rows: an icon, a name and a short line. On a wide screen only the name shows.
+  var info = {
+    'index.html': ['Start here', '<path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10M10 20v-5h4v5"/>'],
+    'features.html': ['What the game can do', '<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>'],
+    'blasters.html': ['All 33, with stats', '<circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/>'],
+    'how-to-play.html': ['Setup guide and FAQ', '<circle cx="12" cy="12" r="9"/><path d="m10 8.5 6 3.5-6 3.5z"/>'],
+    'about.html': ['The idea behind it', '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>'],
+    'founder.html': ['Meet Zishan', '<circle cx="12" cy="8" r="4"/><path d="M4.5 20c1-4 4-6 7.5-6s6.5 2 7.5 6"/>'],
+    'support.html': ['Help and bug reports', '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/>']
+  };
+  var rows = all('#nav a:not(.store)');
+  rows.forEach(function (a) {
+    var d = info[a.getAttribute('href')];
+    if (!d) return;
+    a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'
+      + d[1] + '</svg><span><b>' + a.textContent + '</b><small>' + d[0] + '</small></span><em aria-hidden="true"></em>';
   });
+  if (rows.length) rows[rows.length - 1].classList.add('lastlink');
+  var legal = document.createElement('p');
+  legal.className = 'navlegal';
+  legal.innerHTML = '<a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a>';
+  nav.appendChild(legal);
+
+  function menu(open) {
+    nav.classList.toggle('open', open);
+    document.body.classList.toggle('menu-open', open);
+    burger.setAttribute('aria-expanded', open);
+  }
+  burger.addEventListener('click', function () { menu(!nav.classList.contains('open')); });
+  nav.addEventListener('click', function (e) { if (e.target.closest('a')) menu(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') menu(false); });
+  window.addEventListener('resize', function () { if (window.innerWidth > 1020) menu(false); });
 
   // Sections fade in as they are reached.
   if ('IntersectionObserver' in window && !calm) {
