@@ -76,7 +76,7 @@ The game itself is written in Java for Android and built on a phone with [Zishu 
 
 **Zishan**, Founder of **ZISHU TRON**
 
-[Founder](https://zishutron.zishuai.cloud/developer/) · [GitHub](https://github.com/zishutron) · [YouTube](https://youtube.com/@zishutron) · [X](https://x.com/zishanstardust) · [LinkedIn](https://www.linkedin.com/in/zishutron) · [Discord](https://discord.gg/Xhh5r2UM5C)
+[Founder](https://zishutron.zishuai.cloud/developer) · [GitHub](https://github.com/zishutron) · [YouTube](https://youtube.com/@zishutron) · [X](https://x.com/zishanstardust) · [LinkedIn](https://www.linkedin.com/in/zishutron) · [Discord](https://discord.gg/Xhh5r2UM5C)
 
 ---
 
