@@ -8,6 +8,7 @@
   var info = {
     'index.html': ['Start here', '<path d="M3 11.5 12 4l9 7.5M5.5 10v10h13V10M10 20v-5h4v5"/>'],
     'features.html': ['What the game can do', '<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>'],
+    'customize.html': ['Attachments and skins', '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/>'],
     'blasters.html': ['All 33, with stats', '<circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/>'],
     'how-to-play.html': ['Setup guide and FAQ', '<circle cx="12" cy="12" r="9"/><path d="m10 8.5 6 3.5-6 3.5z"/>'],
     'about.html': ['The idea behind it', '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>'],
@@ -95,7 +96,7 @@
   if (form) form.addEventListener('submit', function (e) {
     e.preventDefault();
     var f = new FormData(form);
-    var body = f.get('msg') + '\n\nName: ' + f.get('name') + '\nPhone: ' + f.get('phone') + '\nGame version: 10.0';
+    var body = f.get('msg') + '\n\nName: ' + f.get('name') + '\nPhone: ' + f.get('phone') + '\nGame version: 12.0';
     location.href = 'mailto:' + form.dataset.to + '?subject=' + encodeURIComponent('Zishu Strike AR: ' + f.get('topic'))
       + '&body=' + encodeURIComponent(body);
   });
